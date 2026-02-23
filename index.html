@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Апарт отель — Room Service</title>
+<style>
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+}
+.button {
+    background-color: orange;
+    color: black;
+    padding: 15px;
+    margin: 10px 0;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Апарт отель</h1>
+<p style="text-align:center;">Room Service 24/7<br>Доставка 15–20 минут</p>
+
+<h2>Снеки</h2>
+<select id="items" multiple size="6">
+<option value="Чипсы 700">Чипсы — 700 ₸</option>
+<option value="Орехи 650">Орехи — 650 ₸</option>
+<option value="Шоколад 600">Шоколад — 600 ₸</option>
+<option value="Печенье 650">Печенье — 650 ₸</option>
+<option value="Крекеры 700">Крекеры — 700 ₸</option>
+<option value="Лапша 500">Лапша — 500 ₸</option>
+<option value="Сэндвич 1200">Сэндвич — 1200 ₸</option>
+</select>
+
+<h2>Алкоголь (21+)</h2>
+<select id="alcohol" multiple size="3">
+<option value="Пиво 1200">Пиво — 1200 ₸</option>
+<option value="Вино 4500">Вино — 4500 ₸</option>
+<option value="Водка 4000">Водка — 4000 ₸</option>
+</select>
+
+<h2>Номер комнаты</h2>
+<input type="text" id="room" placeholder="Введите номер комнаты">
+
+<div class="button" onclick="sendOrder()">Отправить заказ</div>
+
+<h2>Уборка</h2>
+<input type="text" id="cleanRoom" placeholder="Номер комнаты">
+<div class="button" onclick="sendCleaning()">Заказать уборку — 3000 ₸</div>
+
+<script>
+function sendOrder() {
+    let items = document.getElementById("items");
+    let alcohol = document.getElementById("alcohol");
+    let room = document.getElementById("room").value;
+    let message = "🛎 Новый заказ%0AАпарт отель%0A%0AНомер: " + room + "%0A%0A";
+
+    let total = 0;
+
+    for (let option of items.selectedOptions) {
+        let parts = option.value.split(" ");
+        message += parts[0] + " — " + parts[1] + " ₸%0A";
+        total += parseInt(parts[1]);
+    }
+
+    for (let option of alcohol.selectedOptions) {
+        let parts = option.value.split(" ");
+        message += parts[0] + " — " + parts[1] + " ₸%0A";
+        total += parseInt(parts[1]);
+    }
+
+    message += "%0AИтого: " + total + " ₸";
+
+    window.open("https://wa.me/77758302259?text=" + message);
+}
+
+function sendCleaning() {
+    let room = document.getElementById("cleanRoom").value;
+    let message = "🧹 Заказ уборки%0AАпарт отель%0A%0AНомер: " + room + "%0AСтоимость: 3000 ₸";
+    window.open("https://wa.me/77758302259?text=" + message);
+}
+</script>
+
+</body>
+</html>
